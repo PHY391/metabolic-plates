@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>代谢图志 · Metabolic Plates — 糖、脂与氮的代谢知识图谱</title>
+<meta name="description" content="一张可漫游的生化代谢知识图谱：糖酵解、糖异生、磷酸戊糖途径、三羧酸循环、脂肪酸代谢、酮体、胆固醇与尿素循环，以及它们之间的跨通路调控。" />
+<meta name="theme-color" content="#F1EEF7" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F7F3E8'/%3E%3Cpath d='M32 9 51 20v24L32 55 13 44V20z' fill='none' stroke='%232F5FA8' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23B9452F'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%232F5FA8' stroke-opacity='.45'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/css/main.css" />
+<link rel="stylesheet" href="assets/css/paper.css" />
+</head>
+<body class="theme-paper">
+<a class="skip-link" href="#explorer">跳到图谱</a>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<header class="site-header" id="site-header">
+  <a class="brand" href="#atlas" aria-label="代谢图志首页">
+    <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+      <path d="M20 3.5 34.5 12v16L20 36.5 5.5 28V12z" fill="none" stroke="currentColor" stroke-width="1.1"/>
+      <circle cx="20" cy="20" r="4.2" fill="currentColor"/>
+      <circle cx="20" cy="20" r="8.6" fill="none" stroke="currentColor" stroke-opacity=".38" stroke-width=".8"/>
+      <circle cx="20" cy="3.5" r="1.4" fill="currentColor"/>
+      <circle cx="34.5" cy="28" r="1.4" fill="currentColor"/>
+      <circle cx="5.5" cy="28" r="1.4" fill="currentColor"/>
+    </svg>
+    <span class="brand-text">代谢图志<em>METABOLIC PLATES</em></span>
+  </a>
+
+  <nav class="site-nav" id="site-nav" aria-label="主导航">
+    <a href="#atlas" data-nav="atlas"><i>01</i>图谱</a>
+    <a href="#pathways" data-nav="pathways"><i>02</i>通路库</a>
+    <a href="#contexts" data-nav="contexts"><i>03</i>生理情境</a>
+    <a href="#hubs" data-nav="hubs"><i>04</i>枢纽</a>
+    <a href="#index" data-nav="index"><i>05</i>索引</a>
+  </nav>
+
+  <div class="header-actions">
+    <button class="search-trigger" id="search-trigger" type="button" aria-label="搜索图谱">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m12.6 12.6 4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <span>搜索图谱</span><kbd>⌘K</kbd>
+    </button>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="展开菜单" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- ============================ HERO ============================ -->
+  <section class="hero" id="atlas">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow reveal"><span class="live-dot"></span>METABOLIC PLATES · V2.0</p>
+        <h1 class="hero-title reveal">
+          代谢<span class="hl-title">图志</span><span class="cursor" aria-hidden="true">_</span>
+        </h1>
+        <p class="lede reveal">
+          从一分子葡萄糖出发，抵达脂肪、尿素与能量。拖动图谱、点击节点，沿反应链理解细胞如何建造、分解，以及糖、脂与氮如何互相让路。
+        </p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-primary" href="#explorer">
+            <span>进入图谱</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#pathways">浏览 20 条通路</a>
+        </div>
+
+        <dl class="hero-stats reveal">
+          <div><dt>节点</dt><dd data-count="nodes">0</dd></div>
+          <div><dt>主通路</dt><dd data-count="pathways">0</dd></div>
+          <div><dt>关键酶</dt><dd data-count="enzymes">0</dd></div>
+          <div><dt title="被两条以上通路共用、或跨越不同代谢模块的反应边">跨通路连接</dt><dd data-count="links">0</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-visual reveal" aria-hidden="true">
+        <div class="map-wrap">
+          <span class="map-tag">代谢图志 · PLATE 01</span>
+          <svg class="hero-map" viewBox="0 0 560 480" role="img" aria-label="代谢枢纽图：葡萄糖经糖酵解生成丙酮酸，再经 PDH 生成乙酰 CoA；乙酰 CoA 进入 TCA 循环，并分叉合成脂肪酸与胆固醇；TCA 的草酰乙酸经天冬氨酸进入尿素循环。">
+            <defs>
+              <marker id="mapArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 10 5 0 10z" fill="context-stroke"/>
+              </marker>
+            </defs>
+            <rect class="map-plate" x="6" y="6" width="548" height="468" rx="18"/>
+            <text x="26" y="34" class="map-kicker">CARBON · LIPID · NITROGEN</text>
+            <line x1="26" y1="46" x2="534" y2="46" class="map-rule"/>
+
+            <!-- PPP -->
+            <g class="map-card m-green">
+              <rect class="card" x="40" y="64" width="150" height="58" rx="8"/>
+              <rect class="accent" x="40" y="64" width="4" height="58" rx="2"/>
+              <text x="56" y="85" class="map-label">磷酸戊糖途径</text>
+              <text x="56" y="99" class="map-sub">NADPH · 核糖-5-P</text>
+              <text x="56" y="112" class="map-en">G6PD · TKT</text>
+            </g>
+
+            <!-- lipid branch -->
+            <g class="map-card m-rose">
+              <rect class="card" x="310" y="64" width="180" height="58" rx="8"/>
+              <rect class="accent" x="310" y="64" width="4" height="58" rx="2"/>
+              <text x="326" y="85" class="map-label">脂肪酸 / 胆固醇</text>
+              <text x="326" y="99" class="map-sub">乙酰 CoA → 丙二酰 CoA</text>
+              <text x="326" y="112" class="map-en">ACC · FAS · HMGCR</text>
+            </g>
+
+            <!-- glucose -->
+            <g class="map-card m-ochre">
+              <rect class="card" x="34" y="208" width="106" height="64" rx="8"/>
+              <rect class="accent" x="34" y="208" width="4" height="64" rx="2"/>
+              <polygon class="map-hex" points="54,224 68,232 68,248 54,256 40,248 40,232"/>
+              <text x="80" y="235" class="map-label">葡萄糖</text>
+              <text x="80" y="249" class="map-sub">C₆H₁₂O₆</text>
+              <text x="80" y="261" class="map-en">Glc</text>
+            </g>
+
+            <!-- pyruvate -->
+            <g class="map-card m-ochre">
+              <rect class="card" x="170" y="208" width="100" height="64" rx="8"/>
+              <rect class="accent" x="170" y="208" width="4" height="64" rx="2"/>
+              <text x="186" y="232" class="map-label">丙酮酸</text>
+              <text x="186" y="246" class="map-sub">C₃H₄O₃</text>
+              <text x="186" y="259" class="map-en">Pyr</text>
+            </g>
+
+            <!-- acetyl-CoA hub -->
+            <g class="map-card m-blue hub">
+              <rect class="card" x="306" y="196" width="112" height="76" rx="9"/>
+              <rect class="accent" x="306" y="196" width="4" height="76" rx="2"/>
+              <text x="322" y="221" class="map-label">乙酰 CoA</text>
+              <text x="322" y="236" class="map-sub">CH₃CO–SCoA</text>
+              <text x="322" y="250" class="map-en">C2 枢纽</text>
+              <circle cx="401" cy="211" r="3.6" class="hub-dot"/>
+            </g>
+
+            <!-- TCA ring -->
+            <g class="tca-ring">
+              <circle class="ring" cx="490" cy="245" r="52"/>
+              <path class="ring-arrow" d="M501 198 A52 52 0 0 1 534 227" marker-end="url(#mapArrow)"/>
+              <path class="ring-arrow" d="M538 261 A52 52 0 0 1 503 296" marker-end="url(#mapArrow)"/>
+              <path class="ring-arrow" d="M477 296 A52 52 0 0 1 442 263" marker-end="url(#mapArrow)"/>
+              <path class="ring-arrow" d="M442 227 A52 52 0 0 1 477 198" marker-end="url(#mapArrow)"/>
+              <circle class="tca-dot" cx="490" cy="193" r="4"/>
+              <circle class="tca-dot" cx="542" cy="245" r="4"/>
+              <circle class="tca-dot" cx="490" cy="297" r="4"/>
+              <circle class="tca-dot" cx="438" cy="245" r="4"/>
+              <text x="490" y="185" class="tca-label" text-anchor="middle">Cit</text>
+              <text x="533" y="238" class="tca-label" text-anchor="middle">αKG</text>
+              <text x="490" y="314" class="tca-label" text-anchor="middle">Suc</text>
+              <text x="432" y="239" class="tca-label" text-anchor="end">OAA</text>
+              <text x="490" y="246" class="tca-core" text-anchor="middle">TCA</text>
+              <text x="490" y="260" class="tca-sub" text-anchor="middle">3 NADH · 1 FADH₂</text>
+              <text x="490" y="338" class="tca-energy" text-anchor="middle">→ ~10 ATP / AcCoA</text>
+            </g>
+
+            <!-- urea branch -->
+            <g class="map-card m-blue">
+              <rect class="card" x="330" y="382" width="160" height="62" rx="8"/>
+              <rect class="accent" x="330" y="382" width="4" height="62" rx="2"/>
+              <text x="346" y="404" class="map-label">尿素</text>
+              <text x="346" y="418" class="map-sub">CH₄N₂O · 两个氮</text>
+              <text x="346" y="431" class="map-en">CPS1 · OTC · ARG1</text>
+            </g>
+
+            <!-- arrows -->
+            <path class="map-arrow ochre" d="M140 240 H166" marker-end="url(#mapArrow)"/>
+            <text x="153" y="230" class="arrow-label" text-anchor="middle">糖酵解</text>
+
+            <path class="map-arrow ochre" d="M270 240 H302" marker-end="url(#mapArrow)"/>
+            <text x="286" y="230" class="arrow-label" text-anchor="middle">PDH</text>
+
+            <path class="map-arrow ochre" d="M418 230 Q428 230 436 239" marker-end="url(#mapArrow)"/>
+            <text x="429" y="220" class="arrow-label" text-anchor="middle">CS</text>
+
+            <path class="map-arrow rose" d="M362 196 V126" marker-end="url(#mapArrow)"/>
+            <text x="371" y="164" class="arrow-label">ACC / FAS</text>
+
+            <path class="map-arrow green" d="M86 208 V126" marker-end="url(#mapArrow)"/>
+            <text x="95" y="170" class="arrow-label">G6PD</text>
+
+            <path class="map-arrow blue" d="M438 251 Q423 330 405 378" marker-end="url(#mapArrow)"/>
+            <text x="415" y="330" class="arrow-label" text-anchor="end">Asp · 尿素循环</text>
+
+            <path class="map-arrow dashed" d="M220 272 V300" marker-end="url(#mapArrow)"/>
+            <text x="228" y="314" class="arrow-label">乳酸 / Ala</text>
+          </svg>
+          <p class="map-caption">Glc → Pyr → AcCoA → TCA → 脂肪酸 / 尿素</p>
+          <p class="map-scroll-hint">左右滑动查看首屏图板 →</p>
+        </div>
+      </div>
+
+      <div class="structure-strip reveal" aria-hidden="true">
+        <div class="strip-label">
+          <svg class="pencil-doodle" viewBox="0 0 40 40" aria-hidden="true">
+            <g transform="rotate(-38 20 20)">
+              <rect x="16" y="9" width="8" height="21" fill="#E7B35A" stroke="#3A3442" stroke-width="1.1"/>
+              <rect x="16" y="7" width="8" height="3.5" fill="#B54B5E" stroke="#3A3442" stroke-width=".8"/>
+              <path d="M16 30h8l-4 6z" fill="#F3D9AE" stroke="#3A3442" stroke-width=".9"/>
+              <path d="M20 36l-1.6-3h3.2z" fill="#3A3442"/>
+            </g>
+          </svg>
+          <div><span>STRUCTURAL NOTES</span><em>结构速写 · 简式</em></div>
+        </div>
+        <div class="strip-row">
+          <div class="molecule m-carb">
+            <svg class="structure-svg" viewBox="0 0 120 64">
+              <polygon points="36,14 62,29 62,49 36,62 12,49 12,29" fill="none" stroke="currentColor" stroke-width="1.2"/>
+              <text x="64" y="33" font-size="8">O</text>
+              <text x="36" y="9" text-anchor="middle" font-size="7">CH₂OH</text>
+              <text x="6" y="35" text-anchor="end" font-size="7">HO</text>
+              <text x="6" y="55" text-anchor="end" font-size="7">OH</text>
+            </svg>
+            <div><b>葡萄糖</b><small>C₆H₁₂O₆</small></div>
+          </div>
+          <div class="molecule m-carb">
+            <svg class="structure-svg" viewBox="0 0 120 64">
+              <text x="4" y="38" font-size="8">CH₃</text>
+              <line x1="26" y1="35" x2="54" y2="35" stroke="currentColor" stroke-width="1.2"/>
+              <text x="55" y="38" font-size="8">C</text>
+              <line x1="60" y1="29" x2="60" y2="14" stroke="currentColor" stroke-width="1.1"/>
+              <line x1="64" y1="29" x2="64" y2="14" stroke="currentColor" stroke-width="1.1"/>
+              <text x="62" y="11" text-anchor="middle" font-size="7">O</text>
+              <line x1="68" y1="35" x2="88" y2="35" stroke="currentColor" stroke-width="1.2"/>
+              <text x="90" y="38" font-size="8">COO⁻</text>
+            </svg>
+            <div><b>丙酮酸</b><small>C₃H₄O₃</small></div>
+          </div>
+          <div class="molecule m-lipid">
+            <svg class="structure-svg" viewBox="0 0 120 64">
+              <text x="4" y="38" font-size="8">CH₃</text>
+              <line x1="26" y1="35" x2="50" y2="35" stroke="currentColor" stroke-width="1.2"/>
+              <text x="51" y="38" font-size="8">C</text>
+              <line x1="56" y1="29" x2="56" y2="14" stroke="currentColor" stroke-width="1.1"/>
+              <line x1="60" y1="29" x2="60" y2="14" stroke="currentColor" stroke-width="1.1"/>
+              <text x="58" y="11" text-anchor="middle" font-size="7">O</text>
+              <line x1="64" y1="35" x2="78" y2="35" stroke="currentColor" stroke-width="1.2"/>
+              <text x="79" y="38" font-size="8">S</text>
+              <line x1="86" y1="35" x2="96" y2="35" stroke="currentColor" stroke-width="1.2"/>
+              <text x="97" y="38" font-size="7">CoA</text>
+            </svg>
+            <div><b>乙酰 CoA</b><small>CH₃CO–SCoA</small></div>
+          </div>
+          <div class="molecule m-nitrogen">
+            <svg class="structure-svg" viewBox="0 0 120 64">
+              <text x="4" y="38" font-size="8">H₂N</text>
+              <line x1="26" y1="35" x2="50" y2="35" stroke="currentColor" stroke-width="1.2"/>
+              <text x="51" y="38" font-size="8">C</text>
+              <line x1="56" y1="29" x2="56" y2="14" stroke="currentColor" stroke-width="1.1"/>
+              <line x1="60" y1="29" x2="60" y2="14" stroke="currentColor" stroke-width="1.1"/>
+              <text x="58" y="11" text-anchor="middle" font-size="7">O</text>
+              <line x1="64" y1="35" x2="88" y2="35" stroke="currentColor" stroke-width="1.2"/>
+              <text x="90" y="38" font-size="8">NH₂</text>
+            </svg>
+            <div><b>尿素</b><small>CH₄N₂O</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-foot">
+      <span class="foot-line"></span>
+      <div class="module-strip">
+        <span><i style="--c:#B8791F"></i>碳水化合物 CARBOHYDRATE</span>
+        <span><i style="--c:#B54B5E"></i>脂质 LIPID</span>
+        <span><i style="--c:#2F5FA8"></i>氮 PROTEIN / NITROGEN</span>
+        <span><i style="--c:#6E5597"></i>调控 REGULATION</span>
+      </div>
+      <span class="scroll-cue">SCROLL TO EXPLORE <b>↓</b></span>
+    </div>
+  </section>
+
+  <!-- ============================ ATLAS ============================ -->
+  <section class="section atlas-section" id="explorer">
+    <div class="section-head">
+      <p class="eyebrow"><span>01</span> / ATLAS</p>
+      <h2>把代谢画成一张可漫游的<span class="hl">图志</span></h2>
+      <p class="section-lede">节点是代谢物与关键酶，连线是反应、变构调控与跨通路耦合。先看全局的形状，再放大到某个路口——每个点都有一张知识卡。</p>
+    </div>
+
+    <div class="atlas-shell">
+      <div class="atlas-toolbar">
+        <div class="filter-chips" id="module-filter" role="tablist" aria-label="按模块筛选">
+          <button class="chip is-active" data-module="all" type="button">全部节点 <em>—</em></button>
+          <button class="chip" data-module="carb" type="button"><i style="--c:#B8791F"></i>糖类代谢 <em>—</em></button>
+          <button class="chip" data-module="lipid" type="button"><i style="--c:#B54B5E"></i>脂质代谢 <em>—</em></button>
+          <button class="chip" data-module="nitrogen" type="button"><i style="--c:#2F5FA8"></i>氮与尿素 <em>—</em></button>
+          <button class="chip" data-module="regulatory" type="button"><i style="--c:#6E5597"></i>能量与调控 <em>—</em></button>
+        </div>
+        <div class="atlas-tools">
+          <button class="tool" id="label-toggle" type="button" title="切换标签密度">标签 · 自动</button>
+          <span class="tool-divider"></span>
+          <button class="tool tool-icon" id="zoom-out" type="button" aria-label="缩小">−</button>
+          <button class="tool tool-icon" id="zoom-in" type="button" aria-label="放大">＋</button>
+          <button class="tool" id="zoom-fit" type="button">适应全图</button>
+        </div>
+      </div>
+
+      <div class="atlas-stage" id="atlas-stage">
+        <canvas id="graph-canvas" tabindex="0" aria-label="代谢知识图谱。可使用搜索定位节点，拖拽平移、滚轮缩放。"></canvas>
+
+        <div class="stage-top">
+          <span class="stage-label">METABOLIC GRAPH</span>
+          <span class="stage-count"><b id="visible-count">0</b> NODES / <b id="edge-count">0</b> EDGES</span>
+        </div>
+
+        <div class="stage-legend">
+          <span><b class="lg-dot"></b>代谢物</span>
+          <span><b class="lg-diamond"></b>关键酶</span>
+          <span><b class="lg-hex"></b>调控信号</span>
+          <span><b class="lg-line solid"></b>反应</span>
+          <span><b class="lg-line dash-on"></b>激活</span>
+          <span><b class="lg-line dash-off"></b>抑制</span>
+        </div>
+
+        <div class="stage-hint">拖拽平移 <span>·</span> 滚轮缩放 <span>·</span> 点击节点查看知识卡 <span>·</span> 双击空白复位</div>
+
+        <div class="pathway-banner" id="pathway-banner" hidden>
+          <span>正在聚焦</span><strong id="pathway-banner-name">—</strong>
+          <button type="button" id="pathway-clear">退出聚焦</button>
+        </div>
+
+        <aside class="node-panel" id="node-panel" aria-label="节点知识卡" aria-hidden="true">
+          <div class="panel-scroll" id="panel-content"></div>
+        </aside>
+      </div>
+
+      <div class="atlas-foot">
+        <p><b>读图提示</b> 赭石为糖类、胭脂为脂质、群青为氮代谢、紫灰为调控。虚线表示变构或激素调控，箭头指向被调节的酶；点击酶节点可查看 EC 编号与遗传病。ΔG°′ 为标准转变自由能（pH 7.0、25 °C、1 mol/L），用于判断方向，不等于体内实际 ΔG。</p>
+        <p class="atlas-foot-right">布局按通路邻域手工锚定 · 标签随缩放自动避让</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ PATHWAYS ============================ -->
+  <section class="section" id="pathways">
+    <div class="section-head split">
+      <div>
+        <p class="eyebrow"><span>02</span> / PATHWAYS</p>
+        <h2>20 条通路，一张可对照的<span class="hl hl-pink">反应表</span></h2>
+        <p class="section-lede">从糖酵解的 10 步到尿素循环的 5 步，每条通路都给出区室、化学计量、关键酶、调控与临床关联。点击卡片展开完整反应链。</p>
+      </div>
+      <div class="filter-chips compact" id="pathway-filter" role="tablist" aria-label="按模块筛选通路">
+        <button class="chip is-active" data-module="all" type="button">全部</button>
+        <button class="chip" data-module="carb" type="button">糖类</button>
+        <button class="chip" data-module="lipid" type="button">脂质</button>
+        <button class="chip" data-module="nitrogen" type="button">氮</button>
+      </div>
+    </div>
+    <div class="pathway-grid" id="pathway-grid"></div>
+  </section>
+
+  <!-- ============================ CONTEXTS ============================ -->
+  <section class="section" id="contexts">
+    <div class="section-head">
+      <p class="eyebrow"><span>03</span> / CONTEXTS</p>
+      <h2>同一张网络，八个器官<span class="hl hl-green">各有分工</span></h2>
+      <p class="section-lede">通路不是抽象的反应式，而是被区室、转运体与激素塑形的组织能力。器官之间的底物循环，把局部代谢连成整体生理。</p>
+    </div>
+
+    <div class="organ-map" id="organ-map">
+      <div class="organ-map-head">
+        <span>INTER-ORGAN FLUX</span>
+        <p>血液把乳酸、丙氨酸、游离脂肪酸与酮体从一个器官送到另一个器官。</p>
+      </div>
+      <p class="organ-map-hint">左右滑动查看器官网络 →</p>
+      <svg viewBox="0 0 1200 420" role="img" aria-label="器官间代谢物流动示意图">
+        <defs>
+          <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 0 10 5 0 10z" fill="context-stroke"/>
+          </marker>
+          <linearGradient id="mapBg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FCF9F1"/><stop offset="100%" stop-color="#F6F0E4"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="1200" height="420" fill="url(#mapBg)"/>
+        <g class="map-grid">
+          <path d="M0 105h1200M0 210h1200M0 315h1200M300 0v420M600 0v420M900 0v420" fill="none" stroke="#23202B" stroke-opacity=".06"/>
+        </g>
+
+        <g class="organ-node" data-organ="muscle" transform="translate(150 96)">
+          <rect x="-72" y="-34" width="144" height="68" rx="10"/>
+          <text class="organ-glyph" x="-48" y="12">肌</text>
+          <text class="organ-name" x="-18" y="-2">骨骼肌</text>
+          <text class="organ-sub" x="-18" y="18">糖酵解 / 糖原</text>
+        </g>
+        <g class="organ-node" data-organ="adipose" transform="translate(150 310)">
+          <rect x="-72" y="-34" width="144" height="68" rx="10"/>
+          <text class="organ-glyph" x="-48" y="12">脂</text>
+          <text class="organ-name" x="-18" y="-2">脂肪组织</text>
+          <text class="organ-sub" x="-18" y="18">脂解 / 储脂</text>
+        </g>
+        <g class="organ-node core" data-organ="liver" transform="translate(600 203)">
+          <rect x="-92" y="-44" width="184" height="88" rx="12"/>
+          <text class="organ-glyph" x="-62" y="14">肝</text>
+          <text class="organ-name" x="-30" y="-4">肝脏</text>
+          <text class="organ-sub" x="-30" y="18">糖异生 / 尿素 / 生酮</text>
+        </g>
+        <g class="organ-node" data-organ="brain" transform="translate(1020 92)">
+          <rect x="-72" y="-34" width="144" height="68" rx="10"/>
+          <text class="organ-glyph" x="-48" y="12">脑</text>
+          <text class="organ-name" x="-18" y="-2">脑</text>
+          <text class="organ-sub" x="-18" y="18">葡萄糖 / 酮体</text>
+        </g>
+        <g class="organ-node" data-organ="kidney" transform="translate(1020 310)">
+          <rect x="-72" y="-34" width="144" height="68" rx="10"/>
+          <text class="organ-glyph" x="-48" y="12">肾</text>
+          <text class="organ-name" x="-18" y="-2">肾脏</text>
+          <text class="organ-sub" x="-18" y="18">糖异生 / 排氨</text>
+        </g>
+
+        <g class="flux">
+          <path class="flux-line rose" d="M225 108 C330 96 420 140 505 175" marker-end="url(#arw)"/>
+          <text class="flux-label" x="320" y="112">乳酸</text>
+          <path class="flux-line gold" d="M505 168 C448 62 288 38 222 80" marker-end="url(#arw)"/>
+          <text class="flux-label" x="352" y="48">葡萄糖</text>
+          <path class="flux-line blue" d="M205 128 C245 160 270 175 510 190" marker-end="url(#arw)"/>
+          <text class="flux-label" x="296" y="163">丙氨酸 · 氮</text>
+          <path class="flux-line rose" d="M208 290 C300 262 400 240 510 220" marker-end="url(#arw)"/>
+          <text class="flux-label" x="330" y="255">游离脂肪酸</text>
+          <path class="flux-line gold" d="M692 190 C780 160 880 130 948 110" marker-end="url(#arw)"/>
+          <text class="flux-label" x="790" y="138">葡萄糖</text>
+          <path class="flux-line blue" d="M692 214 C790 214 880 230 948 286" marker-end="url(#arw)"/>
+          <text class="flux-label" x="800" y="244">尿素</text>
+          <path class="flux-line violet" d="M690 210 C790 196 880 180 950 140" marker-end="url(#arw)" stroke-dasharray="4 5"/>
+          <text class="flux-label" x="790" y="178">酮体</text>
+        </g>
+      </svg>
+      <div class="organ-map-foot">
+        <span>肌肉 → 肝：乳酸、丙氨酸</span>
+        <span>肝 → 肌肉 / 脑：葡萄糖</span>
+        <span>脂肪 → 肝 / 肌：游离脂肪酸</span>
+        <span>肝 → 脑：酮体</span>
+        <span>肝 → 肾：尿素</span>
+      </div>
+    </div>
+
+    <div class="context-grid" id="context-grid"></div>
+  </section>
+
+  <!-- ============================ HUBS ============================ -->
+  <section class="section" id="hubs">
+    <div class="section-head">
+      <p class="eyebrow"><span>04</span> / HUBS</p>
+      <h2>不是通路，而是<span class="hl hl-pink">路口</span>把知识连起来</h2>
+      <p class="section-lede">八个分子同时属于多条通路。理解它们在什么条件下被“分流”，比背下每条通路更能解释代谢表型。</p>
+    </div>
+    <div class="hub-grid" id="hub-grid"></div>
+
+    <div class="coupling">
+      <div class="coupling-head">
+        <h3>通路耦合榜 <em>PATHWAY COUPLING</em></h3>
+        <p>按共享代谢物数量排序。共享越多，越可能在生理上互相牵制——例如糖酵解与糖异生几乎共用整条反应链。</p>
+      </div>
+      <div class="coupling-list" id="coupling-list"></div>
+    </div>
+  </section>
+
+  <!-- ============================ INDEX ============================ -->
+  <section class="section" id="index">
+    <div class="section-head">
+      <p class="eyebrow"><span>05</span> / INDEX</p>
+      <h2>可检索的<span class="hl">代谢索引</span></h2>
+      <p class="section-lede">代谢物与调控分子按分子式与通路检索，酶按 EC 编号、定位、调控与疾病检索。点击任意一行，回到图谱或打开知识卡。</p>
+    </div>
+
+    <div class="index-shell">
+      <div class="index-bar">
+        <div class="index-tabs" role="tablist" aria-label="索引类型">
+          <button class="tab is-active" data-tab="metabolites" type="button">分子 <em>—</em></button>
+          <button class="tab" data-tab="enzymes" type="button">酶 <em>—</em></button>
+          <button class="tab" data-tab="pathways" type="button">通路 <em>—</em></button>
+        </div>
+        <label class="index-search">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m12.6 12.6 4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <input type="search" id="index-search" placeholder="筛选名称、分子式、EC 编号…" autocomplete="off" />
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table class="index-table" id="index-table">
+          <thead id="index-head"></thead>
+          <tbody id="index-body"></tbody>
+        </table>
+        <p class="table-empty" id="table-empty" hidden>没有匹配的条目。</p>
+      </div>
+      <p class="index-foot"><span id="index-count">—</span> 条记录 · 数据整理自 Lehninger、Stryer、Harper 与 KEGG/BRENDA，教学用途。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M20 3.5 34.5 12v16L20 36.5 5.5 28V12z" fill="none" stroke="currentColor" stroke-width="1.1"/>
+        <circle cx="20" cy="20" r="4.2" fill="currentColor"/>
+      </svg>
+      <div>
+        <p class="footer-title">代谢图志 · METABOLIC PLATES</p>
+        <p class="footer-sub">把糖、脂与氮画进同一张图志。</p>
+        <p class="footer-meta"><b>71</b> NODES · <b>20</b> PATHWAYS · <b>56</b> ENZYMES<br>离线可用 · 无外部依赖 · 手绘式布局</p>
+        <nav class="footer-nav" aria-label="页脚导航">
+          <a href="#explorer">图谱</a><a href="#pathways">通路库</a><a href="#contexts">生理情境</a><a href="#hubs">枢纽</a><a href="#index">索引</a>
+        </nav>
+      </div>
+    </div>
+    <div class="footer-refs" id="footer-refs">
+      <p class="footer-label">REFERENCES</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Metabolic Plates · 独立教学项目，不用于临床诊断或治疗决策。</p>
+    <p>Biochemistry, visualized. <span class="footer-dot"></span> v2.0</p>
+  </div>
+</footer>
+
+<!-- 通路详情 -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-close" type="button" data-close-modal aria-label="关闭">×</button>
+    <div class="modal-content" id="modal-content"></div>
+  </div>
+</div>
+
+<!-- 搜索面板 -->
+<div class="search-overlay" id="search-overlay" aria-hidden="true">
+  <div class="search-backdrop" data-close-search></div>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="搜索图谱">
+    <div class="search-field">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m12.6 12.6 4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <input type="search" id="search-input" placeholder="搜索代谢物、通路、酶或 EC 编号…" autocomplete="off" spellcheck="false" />
+      <button type="button" class="search-esc" data-close-search>ESC</button>
+    </div>
+    <div class="search-results" id="search-results"></div>
+    <div class="search-hints">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+      <span><kbd>↵</kbd> 打开</span>
+      <span><kbd>ESC</kbd> 关闭</span>
+      <span class="search-total" id="search-total"></span>
+    </div>
+  </div>
+</div>
+
+<noscript>
+  <div class="noscript">本图谱需要 JavaScript 才能交互。你仍可在“通路库”与“索引”中阅读静态文本。</div>
+</noscript>
+
+<script src="assets/js/data-core.js" defer></script>
+<script src="assets/js/data-enzymes.js" defer></script>
+<script src="assets/js/data-pathways.js" defer></script>
+<script src="assets/js/graph.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>
